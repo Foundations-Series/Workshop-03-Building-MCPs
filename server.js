@@ -5,6 +5,13 @@ import { createServer } from "./tools.js";
 import { chat, MAX_QUESTIONS_PER_HOUR } from "./chat.js";
 import { DATASETS } from "./datasets.js";
 import { db, EXPLORER_STANDALONE } from "./tools.js";
+import { marked } from "marked";
+
+function notes(title, file) {
+  return `<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
+<style>body{font:18px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px}table{border-collapse:collapse}td,th{border-top:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:top}code{background:#f3f4f6;padding:1px 4px;border-radius:4px}</style>
+<p><a href="/presenter">← Presenter links</a></p>${marked.parse(readFileSync(file, "utf8"))}</html>`;
+}
 
 const page = readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
 const pages = {
@@ -18,6 +25,12 @@ const pages = {
 <p><a href="/exercise/university-finance-2024.xlsx">1. The spending file (university-finance-2024.xlsx)</a></p>
 <p><a href="/exercise/student-load-2024.xlsx">2. The student numbers file (student-load-2024.xlsx)</a></p>
 <p style="color:#666">No Excel? <a href="/data">Every table is on the data page</a>, searchable in the browser.</p></body></html>`, "text/html"],
+  "/slides": [readFileSync(new URL("./workshop/slides/index.html", import.meta.url), "utf8"), "text/html"],
+  "/presenter": [readFileSync(new URL("./workshop/presenter.html", import.meta.url), "utf8"), "text/html"],
+  "/print/exercise": [readFileSync(new URL("./workshop/exercise.html", import.meta.url), "utf8"), "text/html"],
+  "/print/menu-card": [readFileSync(new URL("./workshop/menu-card.html", import.meta.url), "utf8"), "text/html"],
+  "/notes/script": [notes("Talking points", new URL("./workshop/SCRIPT.md", import.meta.url)), "text/html"],
+  "/notes/plan": [notes("Run sheet", new URL("./workshop/WORKSHOP-PLAN.md", import.meta.url)), "text/html"],
   "/marked.js": [readFileSync(new URL("./node_modules/marked/lib/marked.umd.js", import.meta.url), "utf8"), "text/javascript"],
 };
 const EXERCISE = {

@@ -162,6 +162,14 @@ try {
     for (const c of ["npm test", "make check", "git push -u origin fix/x", "vercel deploy"]) assert.equal(guard(c), 0, c);
   });
 
+  await test("presenter pages: slides, links, notes and print sheets are served", async () => {
+    for (const [path, text] of [["/slides", "Meet the data"], ["/presenter", "In slide order"], ["/notes/script", "talking points"], ["/notes/plan", "run sheet"], ["/print/exercise", "Your turn, by hand"], ["/print/menu-card", "Break it"]]) {
+      const r = await fetch(`${BASE}${path}`);
+      assert.equal(r.status, 200, path);
+      assert.match(await r.text(), new RegExp(text, "i"), path);
+    }
+  });
+
   await test("health route answers without touching the data", async () => {
     assert.deepEqual(await fetch(`${BASE}/api/health`).then((r) => r.json()), { status: "ok" });
   });

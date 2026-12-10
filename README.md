@@ -49,7 +49,7 @@ AI app  →  /mcp  →  tools.js, files.js  →  data/universities.db
 | `files.js` | The tools: one per file, plus `calculate` |
 | `tools.js` | The server: registers the tools and the explorer |
 | `datasets.js` | Every dataset: source, download link, and how the data page shows it |
-| `server.js` | The web handler: `/mcp` for AI apps, `/` the chat page, `/data` the data page |
+| `server.js` | The web handler: `/mcp` for AI apps, `/` the chat page, `/data` the data page, `/presenter` the workshop links (slides, notes, print sheets) |
 | `chat.js` | The chat page's AI loop, calling the same tools |
 | `views/explorer.html` | The explorer that opens in the chat (MCP Apps) |
 | `build-data.js` | Downloads the public files, builds the database and the "Download all" workbook |
