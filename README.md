@@ -11,6 +11,14 @@ It's a teaching example, not a finished product. Copy it, change it to fit your 
 | [`workshop/`](workshop/) | The session itself: the slides as a web page, talking points, run sheet, and the [exercise sheet](workshop/exercise-sheet.pdf) and [menu card](workshop/menu-card.pdf) as PDFs to print |
 | [`AGENTS.md`](AGENTS.md) | The rules for coding agents (and people) working on this repo |
 
+## Before you use this
+
+- **Workshop demo only.** It's a teaching example, not a product. It isn't supported, and its numbers aren't official statistics.
+- **The hosted site comes down in late December 2026,** about two weeks after the session: the chat page, the MCP address, the data page and the presenter pages. The chat page runs on a capped key and can stop sooner. The code stays here, so run your own copy (see "Run it yourself").
+- **Public data only.** Don't connect agency, client or personal data to this server, or to your copy, without your organisation's approval. Whatever a tool returns goes to the AI company.
+- **Personal accounts only.** Add the connector to a personal AI account, not a work one, and remove it when you're done.
+- **Not maintained after the workshop.** Fork it rather than depend on it. Security problems: see [`SECURITY.md`](SECURITY.md).
+
 ## Use it
 
 Add this address as a custom connector in an AI app that supports MCP, on a personal account (in Claude: Settings → Connectors → Add custom connector). Don't add third-party connectors to a work account unless your admin has approved them.
@@ -27,7 +35,7 @@ Then ask things like:
 
 No AI app at work? https://open-data-mcp.vercel.app does the same in a browser and shows every tool call. https://open-data-mcp.vercel.app/data has every table to search, sort and download, no Excel needed.
 
-The hosted chat runs on a capped API key for the workshop and will be switched off in January. Remove the connector from your AI app when you're done with it.
+The hosted chat runs on a capped API key for the workshop. The whole hosted site comes down in late December 2026 (see below). Remove the connector from your AI app when you're done with it.
 
 ## What's in it
 

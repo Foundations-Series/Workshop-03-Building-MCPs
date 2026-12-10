@@ -162,7 +162,7 @@ About 20 minutes of buffer. If you run over, cut in this order: slide 30 (just s
 - At work: check the data's classification and your AI policy, then talk to IT.
 
 **32. Thanks**
-- Everything stays up until early January. Questions.
+- The site stays up for about two weeks, until late December. The code stays on GitHub. Questions.
 
 ## What the room will try (on version 2)
 
