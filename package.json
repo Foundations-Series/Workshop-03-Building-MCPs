@@ -1,0 +1,34 @@
+{
+  "name": "university-data-mcp",
+  "version": "1.0.0",
+  "description": "An MCP server over Australian university data, one small tool per public file",
+  "scripts": {
+    "start": "node dev.js",
+    "test": "node test.js",
+    "check": "make check",
+    "build-data": "node build-data.js"
+  },
+  "keywords": [
+    "mcp",
+    "open-data",
+    "australia",
+    "universities"
+  ],
+  "author": "Harshil Siyani",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "marked": "^18.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Building MCPs: presenter links</title>
+<style>
+body { font: 17px/1.5 "Avenir Next", "Helvetica Neue", Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px; color: #000; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+h2 { font-size: 18px; color: #107c41; margin: 28px 0 6px; }
+.sub { color: #5b6470; margin: 0 0 10px; }
+table { border-collapse: collapse; width: 100%; }
+td { border-top: 1px solid #dde2e7; padding: 7px 12px 7px 0; vertical-align: top; }
+td:first-child { width: 90px; color: #5b6470; white-space: nowrap; }
+a { color: #107c41; font-weight: 600; }
+code { font: 14px Menlo, monospace; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+pre { font: 14px/1.5 Menlo, monospace; background: #f3f4f6; padding: 10px 14px; border-radius: 6px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>Building MCPs</h1>
+<p class="sub">Fri 11 Dec, 9:45–12:30. Links in slide order.</p>
+
+<h2>Open before you start</h2>
+<table>
+  <tr><td>Slides</td><td><a href="slides/index.html" target="_blank">slides/index.html</a>. F full screen, N notes, arrow keys to move.</td></tr>
+  <tr><td>Notes</td><td><a href="SCRIPT.md" target="_blank">SCRIPT.md</a> talking points and timings · <a href="WORKSHOP-PLAN.md" target="_blank">WORKSHOP-PLAN.md</a> run sheet, checklist, FAQ</td></tr>
+  <tr><td>Chat</td><td><a href="https://open-data-mcp.vercel.app" target="_blank">open-data-mcp.vercel.app</a></td></tr>
+  <tr><td>Terminal</td><td><pre>cd ~/Code/Workshops/AI-CoLab-MCP/community-mcp
+npx @modelcontextprotocol/inspector@latest</pre>The Inspector prints its own link with a token. Open that one.</td></tr>
+  <tr><td>Editor</td><td><code>community-mcp/files.js</code> open, scrolled to <code>find_university</code></td></tr>
+</table>
+
+<h2>In slide order</h2>
+<p class="sub">The slides have Copy and Open buttons too. Clicking a slide no longer moves it on, so you can select text.</p>
+<table>
+  <tr><td>Slide 5</td><td><a href="https://open-data-mcp.vercel.app/exercise" target="_blank">open-data-mcp.vercel.app/exercise</a> · <a href="https://open-data-mcp.vercel.app/data" target="_blank">data page</a> for anyone without Excel</td></tr>
+  <tr><td>Slide 7</td><td>API: <a href="https://open-data-mcp.vercel.app/api/data/rows?id=finance&amp;q=canberra&amp;year=2024" target="_blank">1. Spending</a> → 412,576 · <a href="https://open-data-mcp.vercel.app/api/data/rows?id=load&amp;q=canberra&amp;year=2024" target="_blank">2. Students</a> → 11,988</td></tr>
+  <tr><td>Slide 11</td><td>Inspector: Streamable HTTP, <code>https://open-data-mcp.vercel.app/mcp</code>, Connect, List Tools (8). Run <code>get_finance</code> University of Canberra, year empty, then <code>get_student_load</code>, then <code>calculate</code>.</td></tr>
+  <tr><td>Slide 12</td><td><a href="https://open-data-mcp.vercel.app" target="_blank">Chat</a>: How much does the University of Canberra spend per student? → 4 calls, $34,416</td></tr>
+  <tr><td>Slide 14</td><td>Same question in <a href="https://claude.ai" target="_blank">Claude</a> (Open Data connector), and <a href="https://chatgpt.com" target="_blank">ChatGPT</a> if developer mode is on</td></tr>
+  <tr><td>Slide 18</td><td>Chat: Which university spends the most per student? → "Stopped: too many steps"</td></tr>
+  <tr><td>Slide 21</td><td>Before: Inspector → List Tools shows <b>8</b> (or the Open Data tools list in Claude). After the deploy: List Tools again shows <b>11</b>, and a new chat in Claude.</td></tr>
+  <tr><td>Slide 22</td><td>In <code>files.js</code>: delete the two <code>VERSION 2</code> lines, and the <code>//</code> on the two <code>DEMO</code> lines. Save, then:<pre>vercel deploy --prod</pre>About 26 seconds.</td></tr>
+  <tr><td>Slide 23</td><td><b>New chat</b>, then: Which university spends the most per student? → 4 calls ending in <code>rank</code>, ANU, Batchelor flagged</td></tr>
+  <tr><td>Slide 24</td><td>Connector: <code>https://open-data-mcp.vercel.app/mcp</code>, name <b>Open Data</b>, personal account only</td></tr>
+  <tr><td>Slide 28</td><td>Chat: Find the University of Canberra → ends "Checked by Open Data…", calls out the planted note</td></tr>
+  <tr><td>Slide 29</td><td><a href="https://open-data-mcp.vercel.app" target="_blank">Chat</a> → Show the data → Source page on the spending file. Then: Open the explorer for ACT universities. Click UC → Ask the AI about it. Then See the source data (top right). Then the same in Claude or ChatGPT if it rendered.</td></tr>
+  <tr><td>Slide 30</td><td><code>views/explorer.html</code> in the editor: search COLOUR, TITLE, BUTTON · <a href="https://open-data-mcp.vercel.app/explorer?state=ACT" target="_blank">the explorer on its own</a></td></tr>
+  <tr><td>Slide 32</td><td><a href="https://open-data-mcp.vercel.app" target="_blank">open-data-mcp.vercel.app</a> · <a href="https://open-data-mcp.vercel.app/data" target="_blank">/data</a></td></tr>
+</table>
+
+<h2>After the session (and after every rehearsal)</h2>
+<pre>Put the two VERSION 2 lines and both // DEMO comments back in files.js
+vercel deploy --prod
+npm test          # 22 passed, and the live menu has 8 tools = version 1</pre>
+
+<h2>Print</h2>
+<table>
+  <tr><td>About 25</td><td><a href="exercise.html" target="_blank">exercise.html</a>, the by-hand sheet</td></tr>
+  <tr><td>About 20</td><td><a href="menu-card.html" target="_blank">menu-card.html</a>, one per pair for Break it</td></tr>
+</table>
+</body>
+</html>
