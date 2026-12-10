@@ -1,5 +1,5 @@
 {
-  "name": "university-data-mcp",
+  "name": "workshop-03-building-mcps",
   "version": "1.0.0",
   "description": "An MCP server over Australian university data, one small tool per public file",
   "scripts": {
