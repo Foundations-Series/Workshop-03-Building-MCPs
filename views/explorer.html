@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* 1. COLOUR: change --green to your own brand colour */
+  :root { --ink: #1a1a1a; --mute: #6b7178; --line: #e3e5e8; --bg: #fff; --soft: #f4f5f6; --green: #107c41; --bar: #b9c4cc; }
+  :root[data-theme="dark"] { --ink: #eee; --mute: #9aa0a6; --line: #34383c; --bg: #1c1d1f; --soft: #26282b; --green: #3fbf75; --bar: #4a5259; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { font: 15px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  .wrap { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 14px; }
+  h1 { font-size: 19px; margin: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .sub { color: var(--mute); font-size: 13px; margin: 2px 0 14px; }
+  .controls { display: grid; gap: 10px; margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .row > span { color: var(--mute); font-size: 13px; width: 64px; }
+  button.chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+  button.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  input[type=range] { width: 200px; accent-color: var(--green); }
+  .yr { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .bars { display: grid; grid-template-columns: minmax(140px, 230px) 1fr; gap: 3px 12px; align-items: center; }
+  .name { font-size: 13.5px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .track { position: relative; height: 22px; cursor: pointer; }
+  .fill { position: absolute; inset: 3px auto 3px 0; background: var(--bar); border-radius: 0 4px 4px 0; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .val { position: absolute; top: 2px; font-size: 13px; font-variant-numeric: tabular-nums; transition: left .5s cubic-bezier(.2,.8,.2,1); padding-left: 6px; white-space: nowrap; }
+  .hi .fill { background: var(--green); }
+  .hi.name { font-weight: 650; }
+  .sel .fill { outline: 2px solid var(--ink); }
+  .pick { margin-top: 14px; padding: 12px 14px; background: var(--soft); border-radius: 10px; display: none; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .pick.on { display: flex; }
+  .pick b { font-size: 16px; }
+  .pick .nums { color: var(--mute); font-size: 13.5px; flex: 1; min-width: 220px; }
+  button.link { font: inherit; font-weight: 600; background: none; color: var(--green); border: 1px solid var(--green); border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+  button.ask { font: inherit; font-weight: 600; background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .src { color: var(--mute); font-size: 12px; margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) { .fill, .val { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <!-- 2. TITLE: change the name here -->
+    <h1>University explorer</h1>
+    <!-- 3. BUTTON: the text here, the link in SOURCE_URL below -->
+    <button class="link" id="source">See the source data</button>
+  </div>
+  <div class="sub" id="sub"></div>
+  <div class="controls">
+    <div class="row" id="states"><span>State</span></div>
+    <div class="row" id="measures"><span>Show</span></div>
+    <div class="row"><span>Year</span><input type="range" id="year"><span class="yr" id="yrlabel"></span></div>
+  </div>
+  <div class="bars" id="bars" role="list"></div>
+  <div class="pick" id="pick"><b id="pname"></b><span class="nums" id="pnums"></span><button class="ask" id="pask">Ask the AI about it</button></div>
+  <div class="src" id="src"></div>
+</div>
+<script type="module">
+/*__APP_SDK__*/
+const DATA = /*__DATA__*/null;
+const MEASURES = {
+  per_student: { label: "Spending per student", fmt: (v) => "$" + v.toLocaleString("en-AU") },
+  spend_m: { label: "Total spending", fmt: (v) => "$" + v.toLocaleString("en-AU", { maximumFractionDigits: 0 }) + "m" },
+  students: { label: "Students (EFTSL)", fmt: (v) => v.toLocaleString("en-AU") },
+};
+const STATES = ["All", "ACT", "NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT"];
+const $ = (id) => document.getElementById(id);
+const st = { state: "All", measure: "per_student", year: DATA.years.at(-1), highlight: [], picked: null };
+
+function chips(box, items, key, label) {
+  for (const it of items) {
+    const b = Object.assign(document.createElement("button"), { className: "chip", textContent: label(it) });
+    b.onclick = () => { st[key] = it; render(); };
+    b.dataset.v = it;
+    box.append(b);
+  }
+}
+chips($("states"), STATES, "state", (s) => s);
+chips($("measures"), Object.keys(MEASURES), "measure", (m) => MEASURES[m].label);
+const yr = $("year");
+Object.assign(yr, { min: DATA.years[0], max: DATA.years.at(-1), step: 1 });
+yr.oninput = () => { st.year = +yr.value; render(); };
+$("src").textContent = "Source: " + DATA.source;
+
+const rows = {};
+function render() {
+  document.querySelectorAll("#states .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === st.state));
+  document.querySelectorAll("#measures .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === st.measure));
+  yr.value = st.year; $("yrlabel").textContent = st.year;
+  const m = MEASURES[st.measure];
+  const list = Object.entries(DATA.unis)
+    .filter(([, u]) => (st.state === "All" || u.state === st.state) && u.years[st.year])
+    .map(([id, u]) => ({ id, u, v: u.years[st.year][st.measure] }))
+    .sort((a, b) => b.v - a.v);
+  const max = Math.max(...list.map((r) => r.v));
+  $("sub").textContent = `${m.label}, ${st.year}. ${list.length} universities. Click one to ask the AI about it.`;
+  const box = $("bars");
+  box.replaceChildren();
+  for (const { id, u, v } of list) {
+    const hi = st.highlight.includes(u.name) ? " hi" : "";
+    const sel = st.picked === id ? " sel" : "";
+    const name = Object.assign(document.createElement("div"), { className: "name" + hi, textContent: u.name, title: u.name });
+    const track = Object.assign(document.createElement("div"), { className: "track" + hi + sel });
+    track.setAttribute("role", "listitem");
+    const prev = rows[id] ?? 0;
+    track.innerHTML = `<div class="fill" style="width:${prev}%"></div><div class="val" style="left:${prev}%"></div>`;
+    track.lastChild.textContent = m.fmt(v);
+    const w = max ? (v / max) * 82 : 0;
+    rows[id] = w;
+    requestAnimationFrame(() => requestAnimationFrame(() => { track.firstChild.style.width = w + "%"; track.lastChild.style.left = w + "%"; }));
+    name.onclick = track.onclick = () => { st.picked = id; render(); };
+    box.append(name, track);
+  }
+  const p = st.picked && DATA.unis[st.picked];
+  $("pick").classList.toggle("on", !!p);
+  if (p) {
+    const y = p.years[st.year] || p.years[DATA.years.at(-1)];
+    $("pname").textContent = p.name;
+    $("pnums").textContent = `${st.year}: ${MEASURES.per_student.fmt(y.per_student)} per student, ${MEASURES.spend_m.fmt(y.spend_m)} spending, ${MEASURES.students.fmt(y.students)} students`;
+  }
+}
+
+function apply(input = {}) {
+  if (input.state && STATES.includes(input.state)) st.state = input.state;
+  if (input.measure && MEASURES[input.measure]) st.measure = input.measure;
+  if (input.year && DATA.years.includes(input.year)) st.year = input.year;
+  if (Array.isArray(input.highlight)) st.highlight = input.highlight;
+  render();
+}
+
+// 3. BUTTON: where "See the source data" goes
+const SOURCE_URL = "https://www.education.gov.au/higher-education-publications/finance-publication";
+let send, open;
+if (window.McpApps) {
+  const app = new window.McpApps.App({ name: "university-explorer", version: "1.0.0" }, {}, { autoResize: true });
+  app.ontoolresult = (r) => apply(r.structuredContent);
+  app.onhostcontextchanged = (c) => c?.theme && (document.documentElement.dataset.theme = c.theme);
+  await app.connect();
+  const c = app.getHostContext();
+  if (c?.theme) document.documentElement.dataset.theme = c.theme;
+  open = (url) => app.openLink({ url });
+  send = (text) => app.sendMessage({ role: "user", content: [{ type: "text", text }] });
+} else {
+  const q = new URLSearchParams(location.search);
+  apply({ state: q.get("state"), measure: q.get("measure"), year: +q.get("year") || undefined, highlight: q.getAll("u") });
+  open = (url) => window.open(url, "_blank", "noopener");
+  send = (text) => parent.postMessage({ type: "explorer-ask", text }, location.origin);
+  new ResizeObserver(() => parent.postMessage({ type: "explorer-height", height: document.body.scrollHeight }, location.origin)).observe(document.body);
+}
+$("pask").onclick = () => {
+  const p = DATA.unis[st.picked];
+  send(`How much did ${p.name} spend per student in ${st.year}?`);
+};
+$("source").onclick = () => open(SOURCE_URL);
+render();
+</script>
+</body>
+</html>

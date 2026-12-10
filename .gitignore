@@ -1,0 +1,11 @@
+node_modules/
+raw/
+data/*
+!data/universities.db
+.vercel
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.DS_Store
+.files-v2.test.mjs

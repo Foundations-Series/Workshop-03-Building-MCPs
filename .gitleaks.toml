@@ -1,0 +1,7 @@
+# Default rules, minus folders that are never committed (see .gitignore).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignored, downloaded or installed files"
+paths = ['''(^|/)node_modules/''', '''^raw/''', '''^\.vercel/''']

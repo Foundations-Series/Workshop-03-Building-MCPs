@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(vercel --prod *)",
+      "Bash(vercel deploy --prod *)",
+      "Bash(vercel promote *)",
+      "Bash(vercel env *)",
+      "Bash(git push origin main *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh workflow run *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.vercel/**)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/dev/agent-guard.sh", "onFailure": "block" }
+        ]
+      }
+    ]
+  }
+}

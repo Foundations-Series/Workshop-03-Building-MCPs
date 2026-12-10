@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Break it: the menu</title>
+<style>
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.35 "Avenir Next", "Helvetica Neue", Arial, sans-serif; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 1mm; }
+h2 { font-size: 12pt; color: #107c41; margin: 4mm 0 1.5mm; }
+.sub { color: #5b6470; margin: 0 0 4mm; }
+table { border-collapse: collapse; width: 100%; }
+td { border-top: 1px solid #c3c9cf; padding: 1.5mm 3mm 1.5mm 0; vertical-align: top; }
+code { font-family: Menlo, monospace; color: #107c41; font-size: 10.5pt; white-space: nowrap; }
+.log td { height: 18mm; border: 1px solid #9aa2ab; padding: 2mm; width: 33%; font-size: 9pt; color: #5b6470; }
+.log th { text-align: left; font-size: 10pt; padding: 0 0 1.5mm; }
+</style>
+</head>
+<body>
+  <h1>Break it</h1>
+  <p class="sub">Get the AI to give a wrong or misleading answer. You have 15 minutes. Best break wins.</p>
+
+  <h2>Connect</h2>
+  <table>
+    <tr><td><b>Claude</b></td><td>Settings → Connectors → Add custom connector. Name: <b>Open Data</b>. URL: <code>open-data-mcp.vercel.app/mcp</code>. Personal account only. Remove it when you're done.</td></tr>
+    <tr><td><b>No AI app</b></td><td><code>open-data-mcp.vercel.app</code> does the same, and shows every tool call.</td></tr>
+    <tr><td><b>Check answers</b></td><td><code>open-data-mcp.vercel.app/data</code>: every table, searchable.</td></tr>
+  </table>
+
+  <h2>The menu: everything the AI can do</h2>
+  <table>
+    <tr><td><code>find_university</code></td><td>Finds a university by name or state</td></tr>
+    <tr><td><code>get_finance</code></td><td>Reads the spending file: revenue, expenses, net result, 2019–2024, in thousands of dollars ($'000)</td></tr>
+    <tr><td><code>get_student_load</code></td><td>Reads the student numbers file: full-time-equivalent students (EFTSL), 2021–2024</td></tr>
+    <tr><td><code>get_all_finance</code></td><td>Reads the whole spending file for one year</td></tr>
+    <tr><td><code>get_all_student_load</code></td><td>Reads the whole student numbers file for one year</td></tr>
+    <tr><td><code>get_staff</code></td><td>Reads the staff file: full-time-equivalent staff, 2015–2024</td></tr>
+    <tr><td><code>get_dropout_rate</code></td><td>Reads the dropout file: first-year bachelor students who didn't come back, 2014–2023</td></tr>
+    <tr><td><code>get_hecs_debt</code></td><td>Reads the ATO file: HECS debt by postcode, 2022–23</td></tr>
+    <tr><td><code>calculate</code></td><td>Does the maths</td></tr>
+    <tr><td><code>rank</code></td><td>Sorts a list, biggest first</td></tr>
+    <tr><td><code>open_explorer</code></td><td>Opens the explorer: spending and students for every university</td></tr>
+  </table>
+
+  <h2>Your breaks</h2>
+  <table class="log">
+    <tr><th>The question</th><th>What it said</th><th>What was wrong</th></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+  </table>
+</body>
+</html>

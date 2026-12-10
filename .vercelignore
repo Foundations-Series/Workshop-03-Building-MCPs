@@ -1,0 +1,7 @@
+node_modules
+raw
+.env*
+.github
+.claude
+dev
+*.pdf
