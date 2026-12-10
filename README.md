@@ -6,8 +6,9 @@ It's a teaching example, not a finished product. Copy it, change it to fit your 
 
 | Folder or file | What it holds |
 |---|---|
+| [`Building-MCPs-public-vfinal.pdf`](Building-MCPs-public-vfinal.pdf) | The slides from the session |
 | The root | The MCP server, the chat page, the data page and the tests. See "How it works" below. |
-| [`workshop/`](workshop/) | The slides, talking points, run sheet, exercise sheet and menu card from the session. Also live at https://open-data-mcp.vercel.app/presenter |
+| [`workshop/`](workshop/) | The session itself: the slides as a web page, talking points, run sheet, and the [exercise sheet](workshop/exercise-sheet.pdf) and [menu card](workshop/menu-card.pdf) as PDFs to print |
 | [`AGENTS.md`](AGENTS.md) | The rules for coding agents (and people) working on this repo |
 
 ## Use it
