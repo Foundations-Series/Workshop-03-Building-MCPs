@@ -1,8 +1,14 @@
-# University data MCP
+# Building MCPs: an open data MCP server
 
-An MCP server that lets an AI answer questions about Australia's 43 universities, and show its working.
+This is the MCP server from Building MCPs, a Foundations Series workshop (Canberra, December 2026) presented by Harshil Siyani. It lets an AI answer questions about Australia's 43 universities from public government data, one small tool per file, and shows every step it takes.
 
-Built for AI CoLab's Foundations Series, session 3: *Building MCPs*.
+It's a teaching example, not a finished product. Copy it, change it to fit your data, and test it before you rely on it.
+
+| Folder or file | What it holds |
+|---|---|
+| The root | The MCP server, the chat page, the data page and the tests. See "How it works" below. |
+| [`workshop/`](workshop/) | The slides, talking points, run sheet, exercise sheet and menu card from the session. Also live at https://open-data-mcp.vercel.app/presenter |
+| [`AGENTS.md`](AGENTS.md) | The rules for coding agents (and people) working on this repo |
 
 ## Use it
 
